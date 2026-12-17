@@ -2,11 +2,14 @@
 WORKER=user@192.0.2.2          # SSH target of the second Spark (key-based: ssh-copy-id user@192.0.2.2)
 # FABRIC_PEER=192.0.2.12       # Worker's ConnectX-7 IPv4 address (when WORKER is reached over another network)
 
-# Checkpoint variant: 0 = stock 1214 EXL3 (default), 1 = DERISKED EXL3 (Mia-AiLab/DeepSeek-V4.1-Flash-1214-DERISKED-EXL3-v3-2.9bpw).
-# DERISKED=0
+# Checkpoint variant: 1 = DERISKED EXL3 (default in Balanced recipe), 0 = stock 1214 EXL3.
+# DERISKED=1
 # Local EXL3 (mul1) checkpoint path on this Spark (auto-selected from DERISKED; synced to WORKER_MODEL_DIR by prepare.sh).
-# MODEL_DIR=$HOME/models/hf/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw
-# WORKER_MODEL_DIR=/home/otheruser/models/hf/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw
+# MODEL_DIR=$HOME/models/hf/DeepSeek-V4.1-Flash-1214-DERISKED-EXL3-v3-2.9bpw
+# WORKER_MODEL_DIR=/home/otheruser/models/hf/DeepSeek-V4.1-Flash-1214-DERISKED-EXL3-v3-2.9bpw
+
+# Container name (default: dsv41-1214-exl3-tf)
+# CONTAINER_NAME=dsv41-1214-exl3-tf
 
 # Context & KV pool (defaults: 1M native per-stream context, 1.5M shared FP8 MLA KV pool, ~2.62 GiB/rank).
 # CONTEXT=1048576
@@ -21,10 +24,10 @@ WORKER=user@192.0.2.2          # SSH target of the second Spark (key-based: ssh-
 # SESSION_SLOTS=1
 # SESSION_MARKS=1    # 0090 opt-in (default 0): optional extra system-prefix and long-prompt rewind snapshots
 
-# Vision & video sidecar (defaults: enabled on 127.0.0.1:18950, up to 50 images/frames, 40K visual tokens).
-# Set VISION_ON_WORKER=1 to run the sidecar on the worker over CX7 when the head Spark is tighter on RAM.
+# Vision & video sidecar (Balanced default: runs on the worker over CX7 at <FABRIC_PEER>:18950 to balance head/worker RAM).
+# Set VISION_ON_WORKER=0 to run dsv41-vision locally on the head Spark (127.0.0.1:18950).
 # VISION=1
-# VISION_ON_WORKER=0
+# VISION_ON_WORKER=1
 # VISION_MAX_IMAGES=50
 # VISION_MAX_ROWS=40000
 

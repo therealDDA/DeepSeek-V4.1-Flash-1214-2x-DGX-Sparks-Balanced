@@ -32,9 +32,9 @@ MASTER_ADDR="${MASTER_ADDR:-}"
 SOCKET_IFNAME="${SOCKET_IFNAME:-}"
 
 # ---------------------------------------------------------------- weights & Engram
-# DERISKED=0: Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw (default)
-# DERISKED=1: Mia-AiLab/DeepSeek-V4.1-Flash-1214-DERISKED-EXL3-v3-2.9bpw
-DERISKED="${DERISKED:-0}"
+# DERISKED=1: Mia-AiLab/DeepSeek-V4.1-Flash-1214-DERISKED-EXL3-v3-2.9bpw (default in Balanced recipe)
+# DERISKED=0: Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw
+DERISKED="${DERISKED:-1}"
 if [[ "$DERISKED" == 1 ]]; then
   MODEL_REPO="${MODEL_REPO:-Mia-AiLab/DeepSeek-V4.1-Flash-1214-DERISKED-EXL3-v3-2.9bpw}"
   MODEL_DIR="${MODEL_DIR:-$HOME/models/hf/DeepSeek-V4.1-Flash-1214-DERISKED-EXL3-v3-2.9bpw}"
@@ -84,7 +84,7 @@ image_hash() {
 }
 TAG_BASE="dsv41-mul1-tp2"
 IMAGE="${IMAGE:-tensorfold-dsv41:$TAG_BASE-$(image_hash)}"
-CONTAINER_NAME="${CONTAINER_NAME:-dsv41-1017-exl3-tf}"
+CONTAINER_NAME="${CONTAINER_NAME:-dsv41-1214-exl3-tf}"
 
 # ---------------------------------------------------------------- serving
 HOST="${HOST:-0.0.0.0}"
@@ -208,7 +208,7 @@ LOOKUP_MIN="${LOOKUP_MIN:-4}"
 PREDICTION="${PREDICTION:-1}"
 PREDICTION_MAX="${PREDICTION_MAX:-65536}"
 VISION="${VISION:-1}"
-VISION_ON_WORKER="${VISION_ON_WORKER:-0}"
+VISION_ON_WORKER="${VISION_ON_WORKER:-1}"
 VISION_PORT="${VISION_PORT:-18950}"
 VISION_ADDR="${VISION_ADDR:-}"
 VISION_MAX_IMAGES="${VISION_MAX_IMAGES:-50}"

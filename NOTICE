@@ -1,3 +1,16 @@
+DeepSeek-V4.1-Flash-1214 EXL3 on 2x DGX Sparks with TensorFold — Balanced Recipe
+Derived from MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks (commit e3eaf5b8cb457a5b75f7026ab5e35ddb33951dc6)
+
+Modifications in this derivative (Apache-2.0, section 4):
+- scripts/config.sh: set balanced defaults VISION_ON_WORKER=1, DERISKED=1, and CONTAINER_NAME=dsv41-1214-exl3-tf
+  (engine pin ashhart/TensorFold @ 83b5b7f18657, zig/Dockerfile, and zig/patches-upstream/0001..0093 are unchanged;
+  Docker image hash remains 61b951c4bf15).
+- scripts/local.sh.example, README.md, tools/selftest.py, tools/gpu_validate.sh, tools/pair_check.py: updated
+  documentation and default container references to match the Balanced recipe defaults.
+
+---
+Original upstream NOTICE:
+
 DeepSeek-V4.1-Flash-1214 EXL3 on 2x DGX Sparks with TensorFold
 Copyright 2026 MiaAI-Lab
 
